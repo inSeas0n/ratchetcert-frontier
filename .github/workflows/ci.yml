@@ -1,0 +1,80 @@
+name: RatchetCert-Frontier CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  ELAN_NO_UPDATE: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  verify-lean-python-c11:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify 100% LF line endings and SHA256SUMS.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-files -z | xargs -0 grep -lU $'\r'; then
+            echo "CRLF detected in tracked files" >&2
+            exit 1
+          fi
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Install elan and Lean 4.37.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Pure-Init Lean 4.37.0 tower, verify 8/8 neg controls, and replay 160 golden vectors
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lean
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake exe emit_golden_vectors | diff -u ../artifacts/golden_vectors.json -
+          neg_ok=0
+          for f in neg/neg_*.lean; do
+            out=$(lake env lean "$f" 2>&1 || true)
+            if echo "$out" | grep -q "proved that the proposition" && echo "$out" | grep -q "is false"; then
+              neg_ok=$((neg_ok + 1))
+            else
+              echo "Negative control did not fail on decide: $f" >&2
+              echo "$out" >&2
+              exit 1
+            fi
+          done
+          test "$neg_ok" -eq 8
+
+      - name: Compile C11 ASan+UBSan constant-time kernel and run 3-way parity, lint, typecheck, and pytest
+        shell: bash
+        run: |
+          set -euo pipefail
+          clang -std=c11 -O2 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer \
+            csrc/ratchet_ct_kernel.c -o /tmp/ratchet_ct_kernel
+          ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:halt_on_error=1 \
+            UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 \
+            /tmp/ratchet_ct_kernel --self-test
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          uv run --no-project --python 3.14 --with ruff ruff check --no-cache python/ scripts/ tests/
+          uv run --no-project --python 3.14 --with ty ty check python/ scripts/ tests/
+          uv run --no-project --python 3.14 python -B python/verify_parity.py --strict --require-c11
+          uv run --no-project --python 3.14 python -B scripts/trust_audit.py self-test
+          uv run --no-project --python 3.14 python -B scripts/verify_all.py --strict --skip-lean-build --require-c11
+          uv run --no-project --python 3.14 --with pytest pytest tests/ -v -p no:cacheprovider

@@ -1,0 +1,93 @@
+{
+  "schema_version": "ratchetcert.parity.v1",
+  "repo": "ratchetcert-frontier",
+  "passed": true,
+  "three_way_verified": true,
+  "vectors_path": "artifacts/golden_vectors.json",
+  "vectors_sha256_lf": "b01ef8e45988fb266905d0ada5ffb7056d9622ceb9f176922a355df387aab48e",
+  "c11_source_path": "csrc/ratchet_ct_kernel.c",
+  "c11_source_sha256_lf": "6af1db9c480f0562b48a9e701328dcc28bd652aaaaae406ce42595cfaf97772d",
+  "total_vectors": 160,
+  "unique_payload_count": 160,
+  "accept_vectors": 80,
+  "reject_vectors": 80,
+  "python_matched": 160,
+  "python_pearson_r": 1.0,
+  "python_max_abs_drift": 0.0,
+  "python_primitives": {
+    "ct_eq_ok": true,
+    "explicit_zeroize_ok": true,
+    "rfc7748_low_order_points_checked": 14,
+    "x25519_basepoint_accepted": true
+  },
+  "c11_kernel": {
+    "executed": true,
+    "mode": "wsl2_clang_asan_ubsan",
+    "compiler": "clang version 18.1.3",
+    "flags": [
+      "-std=c11",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer"
+    ],
+    "self_test_passed": true,
+    "matched": 160,
+    "total": 160,
+    "max_abs_drift": 0.0,
+    "pearson_r": 1.0
+  },
+  "by_invariant": {
+    "RC01": {
+      "total": 20,
+      "accept": 10,
+      "reject": 10,
+      "matched": 20
+    },
+    "RC02": {
+      "total": 20,
+      "accept": 10,
+      "reject": 10,
+      "matched": 20
+    },
+    "RC03": {
+      "total": 20,
+      "accept": 10,
+      "reject": 10,
+      "matched": 20
+    },
+    "RC04": {
+      "total": 20,
+      "accept": 10,
+      "reject": 10,
+      "matched": 20
+    },
+    "RC05": {
+      "total": 20,
+      "accept": 10,
+      "reject": 10,
+      "matched": 20
+    },
+    "RC06": {
+      "total": 20,
+      "accept": 10,
+      "reject": 10,
+      "matched": 20
+    },
+    "RC07": {
+      "total": 20,
+      "accept": 10,
+      "reject": 10,
+      "matched": 20
+    },
+    "RC08": {
+      "total": 20,
+      "accept": 10,
+      "reject": 10,
+      "matched": 20
+    }
+  }
+}

@@ -1,0 +1,193 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "RatchetCert-Frontier: Pure-Init Lean 4.37.0 Verification of Signal PQXDH, Double Ratchet & Machine-Code Key Erasure (arXiv:2612.26424)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) formal verification,
+    stdlib-only Python reference engine, and zero-dependency C11 constant-time / volatile
+    explicit-zeroize kernel for Signal PQXDH, Double Ratchet Forward/Post-Compromise Secrecy,
+    and Machine-Code Key Erasure, grounded in Chaudhuri, Ferraiuolo, Kovsharov, Chajed,
+    Schlesinger, Seth, Katz, Sutton, and Kohli (arXiv:2612.26424, Dec 2026), RFC 7748, and
+    RFC 5869. First Frontier flagship on verbatim vendored `ConstellationCore v1.8.0` (commit
+    `c7649d4a`, Concept DOI `10.5281/zenodo.25448872`) consuming 8/13 shared pillars (`BugCert`,
+    `ByteSec`, `CertComb`, `CryptoPrim`, `MemLayout`, `PairwiseWitness`, `Protocol`, `WireJson`;
+    24 canon references, 0 duplicate candidates, `PIN_VERIFIED`, `matches_latest_core: true`) to
+    formalize Pillars `P1`-`P5` (`RC01`-`RC10`): P1 PQXDH hybrid DH+ML-KEM transcript binding and
+    strict monotonic `(epoch, n)` u32 counter ordering (`RC01`, `RC02`); P2 bounded single-use
+    skipped-message-key table (`MAX_SKIP=1000`, `MAX_STORED=2000`) and `MemLayout`/`ByteSec`
+    aligned key-buffer forward erasure (`RC03`, `RC04`); P3 `Protocol.TransSys` Post-Compromise
+    Security (PCS) healing and `ByteSec` `AD = IK_A || IK_B || header` framing (`RC05`, `RC06`);
+    P4 constructive branchless constant-time byte equality (`ctBytesEq_iff`), RFC 7748 low-order
+    rejection, and `Protocol.epoch_no_rollback` DH-ratchet rollback resistance (`RC07`, `RC08`);
+    and P5 4-pillar compositional safety (`RC09`), Anti-Goodhart Dual-TCB dominance (`RC10`),
+    `CertComb.checkAllZip_sound`, `PairwiseWitness.checkAllNatPairs_sound` on 10 slots, and 10/10
+    guarded universal clean-safety & constructive `BugCert` disproofs (`W1`-`W8`, `M1`-`M2`).
+    Across 17 positive Pure-Init Lean modules (`lake_dir = "lean"`, 16 project-owned + 1 verbatim
+    vendored `ConstellationCoreSingle.lean`, 51/51 Lake jobs), proves 66/66 project-owned public
+    theorems (34 zero-axiom `[]`, 32 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`), restates
+    11 anonymous headline examples with 42 `#guard_msgs` axiom pins (18 `[]`, 24 `[propext]`) in
+    `lean/Challenge.lean`, refutes 8/8 lowercase failing negative controls (`lean/neg/neg_01..08_*.lean`),
+    verifies 160/160 strictly unique Lean-emitted balanced golden vectors 3-way bit-for-bit across Lean 4.37.0,
+    `python/ratchet_cert.py`, and `csrc/ratchet_ct_kernel.c` compiled under `clang 18.1.3` with
+    `-std=c11 -O2 -Wall -Wextra -Werror -fsanitize=address,undefined` (`r = 1.0`, `max_abs_drift = 0.0`),
+    passes a strictly read-only Channel-1 audit (`?mode=ro`, 0 external writes, 0 B GPU), passes
+    16/16 AST+C11+Lean Dual-TCB self-tests, and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary
+    of 0.6391% (23 / 3,599 project-owned LOC excluding 5,169 stripped LOC vendored canon; 8,768
+    full-repo LOC, full-repo ratio 0.2623%, 0-LOC delta vs. `rc trust-audit boundary`).
+    Independently replayed across 5/5 Lean 4 kernels (`con-leche`, `con-ron`,
+    `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "94A60"
+    - "68V15"
+    - "68N30"
+
+sources:
+  - title: "Formally Verifying Signal's Security at the Machine-Code Level"
+    authors:
+      - "Swarat Chaudhuri"
+      - "Andrew Ferraiuolo"
+      - "Anton Kovsharov"
+      - "Tej Chajed"
+      - "Samuel Schlesinger"
+      - "Karn Seth"
+      - "Jonathan Katz"
+      - "Charles A. Sutton"
+      - "Pushmeet Kohli"
+    id: "https://arxiv.org/abs/2612.26424"
+    type: "preprint"
+    location: "Signal PQXDH, Double Ratchet forward/post-compromise secrecy, and machine-code key erasure invariants"
+    relationship: "formalizes"
+    license: "arXiv"
+    author_endorsement: "none"
+    note: "Primary reference motivating the Pure-Init Lean 4.37.0 protocol-level & key-erasure verification model (66/66 project-owned public theorems across P1-P5, 10/10 guarded universal clean-safety & mutant disproofs W1-W8/M1-M2, and 3-way 160/160 Lean/Python/C11 ASan+UBSan parity)."
+  - title: "ConstellationCore v1.8.0: Shared Pure-Init Lean 4 Verification Canon"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25448872"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon v1.8.0 (285,720 B, 6,392 raw lines, 5,169 stripped code LOC, commit c7649d4a74aa5957b36f86ef0da3687dc8571024, SHA-256 6c03d106dc17f9a59e4173aea73acaeedc53fd0a3c4b6d0042de9156b7b7d0b9, Concept DOI 10.5281/zenodo.25448872), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25448872"
+    relationship: "builds-on"
+    note: >-
+      First Frontier flagship consuming ConstellationCore v1.8.0 across 8/13 pillars (BugCert,
+      ByteSec, CertComb, CryptoPrim, MemLayout, PairwiseWitness, Protocol, WireJson; 24 canon
+      refs, 0 duplicate candidates).
+  - id: "https://doi.org/10.5281/zenodo.25641137"
+    relationship: "other"
+    note: >-
+      Sister Constellation verification artifact (DjangoCodeCert v1.0.0) sharing the Pure-Init
+      Lean 4.37.0 Palomar 5-kernel seal and Anti-Goodhart Dual-TCB discipline.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json multi-kernel replay convention.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        8/8 lowercase failing negative controls (`lean/neg/neg_01..08_*.lean`), 3-way
+        Lean-Python-C11 exact golden-vector parity (160 balanced vectors across RC01-RC08, C11
+        compiled under clang 18.1.3 with ASan+UBSan), strictly read-only Channel-1 ratchet audit,
+        16/16 AST+C11+Lean Dual-TCB self-tests, and `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Python 3.14 + C11 ASan/UBSan verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh); all Lean 4.37.0 proofs, negative controls, 3-way golden-vector parity checks, C11
+    sanitizer executions, and 5-kernel replays (`con-leche`, `con-ron`, `lean-kernel-challenge`,
+    `leanchecker-paranoid`, `nanoda_bin`) were independently machine-checked. Independent personal
+    research by Jordan D. Endres; not affiliated with, endorsed by, or sponsored by Signal
+    Messenger LLC, the authors of arXiv:2612.26424, Google LLC, Google DeepMind, Alphabet Inc.,
+    Springer Nature / Nature Portfolio, or Kaggle.
+
+status:
+  scope: >-
+    Covers 17 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 16
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 51/51 Lake jobs,
+    0 `sorry`, 0 Mathlib), 8 lowercase failing negative controls (`lean/neg/neg_01..08_*.lean`),
+    160 Lean-emitted balanced golden vectors verified 3-way (`pearson_r = 1.0`,
+    `max_abs_drift = 0.0`) against stdlib-only `python/ratchet_cert.py` and zero-dep C11
+    `csrc/ratchet_ct_kernel.c` (ASan+UBSan), read-only `scripts/channel1_ratchet_audit.py`, and
+    7 pytest verification suites. `lean/VerifyAxioms.lean` audits all 66/66 project-owned public
+    theorems (34 `[]`, 32 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`). `lean/Challenge.lean`
+    restates 11 anonymous headline examples and axiom-pins 42 headline theorems (18 `[]`, 24
+    `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "RatchetCert.Proofs.PqxdhAndCounters.rc01_pqxdh_hybrid_transcript_sound"
+      file: "lean/RatchetCert/Proofs/PqxdhAndCounters.lean"
+      sorry_count: 0
+    - declaration: "RatchetCert.Proofs.PqxdhAndCounters.rc02_monotonic_counter_no_aead_reuse"
+      file: "lean/RatchetCert/Proofs/PqxdhAndCounters.lean"
+      sorry_count: 0
+    - declaration: "RatchetCert.Proofs.SkippedKeysAndErasure.rc03_skipped_keys_bounded_sound"
+      file: "lean/RatchetCert/Proofs/SkippedKeysAndErasure.lean"
+      sorry_count: 0
+    - declaration: "RatchetCert.Proofs.SkippedKeysAndErasure.rc04_forward_secrecy_zeroize_sound"
+      file: "lean/RatchetCert/Proofs/SkippedKeysAndErasure.lean"
+      sorry_count: 0
+    - declaration: "RatchetCert.Proofs.PcsAndAdBinding.rc05_pcs_healing_sound"
+      file: "lean/RatchetCert/Proofs/PcsAndAdBinding.lean"
+      sorry_count: 0
+    - declaration: "RatchetCert.Proofs.PcsAndAdBinding.rc05_reachable_past_comp_implies_healed"
+      file: "lean/RatchetCert/Proofs/PcsAndAdBinding.lean"
+      sorry_count: 0
+    - declaration: "RatchetCert.Proofs.PcsAndAdBinding.rc06_ad_header_binding_sound"
+      file: "lean/RatchetCert/Proofs/PcsAndAdBinding.lean"
+      sorry_count: 0
+    - declaration: "RatchetCert.Proofs.ConstantTimeAndRollback.ctBytesEq_iff"
+      file: "lean/RatchetCert/Proofs/ConstantTimeAndRollback.lean"
+      sorry_count: 0
+    - declaration: "RatchetCert.Proofs.ConstantTimeAndRollback.rc07_ct_verify_and_rfc7748_sound"
+      file: "lean/RatchetCert/Proofs/ConstantTimeAndRollback.lean"
+      sorry_count: 0
+    - declaration: "RatchetCert.Proofs.ConstantTimeAndRollback.rc08_rollback_and_prev_chain_sound"
+      file: "lean/RatchetCert/Proofs/ConstantTimeAndRollback.lean"
+      sorry_count: 0
+    - declaration: "RatchetCert.Proofs.Compositional.rc09_compositional_4pillar_ratchet_cert"
+      file: "lean/RatchetCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "RatchetCert.Proofs.Compositional.rc10_anti_goodhart_dual_tcb_v180"
+      file: "lean/RatchetCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "RatchetCert.Proofs.Compositional.p5_ratchet_master_crown"
+      file: "lean/RatchetCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "RatchetCert.BugInjection.rc_all_ten_clean_universally_safe"
+      file: "lean/RatchetCert/BugInjection/All.lean"
+      sorry_count: 0
+    - declaration: "RatchetCert.BugInjection.rc_all_ten_mutants_disproved"
+      file: "lean/RatchetCert/BugInjection/All.lean"
+      sorry_count: 0

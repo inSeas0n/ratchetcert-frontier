@@ -1,0 +1,45 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "RatchetCert-Frontier: Pure-Init Lean 4.37.0 Verification of Signal PQXDH, Double Ratchet & Machine-Code Key Erasure (arXiv:2612.26424)",
+  "version": "1.0.0",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "codeRepository": "https://github.com/inSeas0n/ratchetcert-frontier",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "Python",
+    "C"
+  ],
+  "runtimePlatform": "Lean 4.37.0 (Pure Init) + Python 3.14 (stdlib only) + C11 (clang ASan/UBSan, 0 B GPU)",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "keywords": [
+    "Signal protocol",
+    "PQXDH",
+    "Double Ratchet",
+    "forward secrecy",
+    "post-compromise security",
+    "key erasure",
+    "constant-time cryptography",
+    "Lean 4",
+    "formal verification",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry) formal verification, stdlib-only Python reference engine, and zero-dependency C11 constant-time / volatile explicit-zeroize kernel for Signal PQXDH, Double Ratchet Forward/Post-Compromise Secrecy, and Machine-Code Key Erasure (arXiv:2612.26424). First Frontier flagship consuming ConstellationCore v1.8.0 across 8/13 pillars (BugCert, ByteSec, CertComb, CryptoPrim, MemLayout, PairwiseWitness, Protocol, WireJson; 24 refs, 0 duplicates): 66/66 project-owned public theorems (34 zero-axiom [], 32 [propext], 0 Classical.choice, 0 Quot.sound), 10/10 guarded universal clean-safety & constructive BugCert disproofs (W1-W8, M1-M2), 42 Challenge.lean axiom pins (5/5 Palomar kernels), 160/160 unique balanced golden vectors verified 3-way across Lean, Python, and C11 ASan/UBSan (r = 1.0, max_abs_drift = 0.0), read-only Channel-1 audit (8/8 checks), 8/8 lowercase neg/ refutations, 16/16 Dual-TCB self-tests, and 0.6391% Tier-1 Dual-TCB (23 / 3,599 project LOC; 8,768 full-repo LOC, 0.2623%, 0-LOC delta vs rc). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by Signal Messenger LLC, the authors of arXiv:2612.26424, Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, or Kaggle."
+}

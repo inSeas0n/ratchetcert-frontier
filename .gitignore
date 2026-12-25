@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ty_cache/
+.venv/
+
+# Lean 4 / Lake
+lean/.lake/
+.lake/
+
+# Compiled C11 test binaries
+csrc/*.out
+csrc/*.exe
+build/
+tmp/
+out/

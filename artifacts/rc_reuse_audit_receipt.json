@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "passed": true,
+  "schema_version": "rc.trust_audit.reuse_audit.v1",
+  "zero_write_ro": true,
+  "gpu_vram_mib": 0,
+  "repo": "ratchetcert-frontier",
+  "pin_status": "PIN_VERIFIED",
+  "pin_version": "1.8.0",
+  "pin_sha256": "6c03d106dc17f9a59e4173aea73acaeedc53fd0a3c4b6d0042de9156b7b7d0b9",
+  "actual_vendor_sha256": "6c03d106dc17f9a59e4173aea73acaeedc53fd0a3c4b6d0042de9156b7b7d0b9",
+  "vendored_rel": "lean/Vendor/ConstellationCoreSingle.lean",
+  "latest_core_version": "1.8.0",
+  "matches_latest_core": true,
+  "project_lean_files": 15,
+  "project_decls_scanned": 110,
+  "vendor_imports_count": 11,
+  "total_canon_refs": 24,
+  "pillars_used": {
+    "ConstellationCore.BugCert": 2,
+    "ConstellationCore.ByteSec": 5,
+    "ConstellationCore.CertComb": 7,
+    "ConstellationCore.CryptoPrim": 3,
+    "ConstellationCore.MemLayout": 2,
+    "ConstellationCore.PairwiseWitness": 1,
+    "ConstellationCore.Protocol": 3,
+    "ConstellationCore.WireJson": 1
+  },
+  "duplicate_candidate_count": 0,
+  "duplicate_candidates": [],
+  "error_count": 0,
+  "findings": []
+}

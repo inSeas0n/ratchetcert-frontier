@@ -1,0 +1,76 @@
+{
+  "schema_version": "ratchetcert-citation-audit-summary-v1",
+  "manuscript": "docs/REPORT.md",
+  "ok": true,
+  "status": "PASS_ALL_CITATIONS_VERIFIED",
+  "total_references": 5,
+  "verified_references": 5,
+  "correct_count": 5,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
+  "fabricated_references": 0,
+  "unresolved_count": 0,
+  "skipped_count": 0,
+  "inline_software_refs_skipped": 1,
+  "matched_sources": {
+    "openalex_crossref": 5,
+    "web_search": 0
+  },
+  "fulltext_fact_check": {
+    "fulltext_pdfs_matched": 4,
+    "claims_checked_total": 51,
+    "claims_supported": 17,
+    "claims_contradicted": 0,
+    "claims_inconclusive": 3,
+    "claims_no_fulltext": 31,
+    "note": "All 5/5 scholarly references verified CORRECT via OpenAlex/CrossRef with 0 discrepancies (plus 1 inline software mention ref-6 ConstellationCore v1.8.0 Zenodo Concept DOI 10.5281/zenodo.25448872 skipped as non-paper software and independently confirmed via web search). 4/5 open-access full-text PDFs matched at sim=1.000 (ref-4 Springer J. Cryptology returned HTTP 503). Zero claims contradicted; 17 SUPPORTED; the 3 INCONCLUSIVE claims note that RFC 7748 specifies contributory all-zero output checks rather than enumerating all 14 low-order Curve25519 input byte encodings explicitly."
+  },
+  "references": [
+    {
+      "ref_id": "ref-1",
+      "citation": "Chaudhuri, Ferraiuolo, Kovsharov, Chajed, Schlesinger, Seth, Katz, Sutton & Kohli (arXiv:2612.26424, 2026)",
+      "doi": "10.48550/arxiv.2612.26424",
+      "arxiv_id": "2612.26424",
+      "openalex_id": "W7252687465",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "fulltext_source": "arxiv"
+    },
+    {
+      "ref_id": "ref-2",
+      "citation": "Langley, Hamburg & Turner (IETF RFC 7748, 2016)",
+      "doi": "10.17487/rfc7748",
+      "openalex_id": "W2286649377",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "fulltext_source": "openalex"
+    },
+    {
+      "ref_id": "ref-3",
+      "citation": "Krawczyk & Eronen (IETF RFC 5869, 2010)",
+      "doi": "10.17487/rfc5869",
+      "openalex_id": "W2270478131",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "fulltext_source": "openalex"
+    },
+    {
+      "ref_id": "ref-4",
+      "citation": "Cohn-Gordon, Cremers, Dowling, Garratt & Stebila (Journal of Cryptology 33(4):1914-1983, 2020)",
+      "doi": "10.1007/s00145-020-09360-1",
+      "openalex_id": "W3028645442",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "fulltext_source": null
+    },
+    {
+      "ref_id": "ref-5",
+      "citation": "de Moura & Ullrich (CADE 28, LNCS 12699:625-635, 2021)",
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "openalex_id": "W3178506813",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "fulltext_source": "openalex"
+    }
+  ]
+}

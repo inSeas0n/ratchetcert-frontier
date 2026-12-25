@@ -1,0 +1,19 @@
+# RatchetCert-Frontier (`v1.0.0`)
+
+> Pure-Init Lean 4.37.0 formal verification, stdlib-only Python engine, and C11 ASan/UBSan constant-time/zeroize kernel for Signal PQXDH, Double Ratchet & Key Erasure (`arXiv:2612.26424`); first flagship on `ConstellationCore v1.8.0` (`8/13` pillars).
+
+## Formalization (`lean/`)
+- [SecuritySpec.lean](lean/RatchetCert/Spec/SecuritySpec.lean): Tier-1 zero-import pure-`Prop` specs `RC01`–`RC10` (`23` LOC, `0.6391%` owned).
+- [PqxdhAndCounters.lean](lean/RatchetCert/Spec/PqxdhAndCounters.lean): Pillar P1 PQXDH hybrid DH+ML-KEM & monotonic u32 chain counters (`RC01`, `RC02`).
+- [SkippedKeysAndErasure.lean](lean/RatchetCert/Spec/SkippedKeysAndErasure.lean): Pillar P2 skipped-key DoS caps (`1000`/`2000`) & aligned buffer erasure (`RC03`, `RC04`).
+- [PcsAndAdBinding.lean](lean/RatchetCert/Spec/PcsAndAdBinding.lean): Pillar P3 `Protocol.TransSys` PCS healing & `ByteSec` AD/header framing (`RC05`, `RC06`).
+- [ConstantTimeAndRollback.lean](lean/RatchetCert/Spec/ConstantTimeAndRollback.lean): Pillar P4 branchless `ctBytesEq_iff`, RFC 7748 check & epoch rollback (`RC07`, `RC08`).
+- [Compositional.lean](lean/RatchetCert/Proofs/Compositional.lean): Pillar P5 4-pillar safety (`RC09`), Dual-TCB `v1.8.0` (`RC10`), `CertComb`, `PairwiseWitness`, crown.
+- [BugInjection/All.lean](lean/RatchetCert/BugInjection/All.lean): `10/10` guarded universal clean-safety & `BugCert` disproofs (`W1`–`W8`, `M1`–`M2`) + `8/8` `lean/neg/`.
+- [Challenge.lean](lean/Challenge.lean) & [VerifyAxioms.lean](lean/VerifyAxioms.lean): `42` Palomar pins & `66/66` project theorems (`34 []` + `32 [propext]`).
+
+## Engine, C11 Kernel, Audits & Docs
+- [ratchet_cert.py](python/ratchet_cert.py), [ratchet_ct_kernel.c](csrc/ratchet_ct_kernel.c), [verify_parity.py](python/verify_parity.py): 3-way `160/160` parity (`r = 1.0`, `0.0` drift, clang ASan/UBSan).
+- [channel1_ratchet_audit.py](scripts/channel1_ratchet_audit.py): Read-only (`?mode=ro`, `0` writes) end-to-end HKDF/PQXDH/PCS/zeroize transcript audit.
+- [trust_audit.py](scripts/trust_audit.py) & [verify_all.py](scripts/verify_all.py): AST+C11+Lean Dual-TCB (`0`-LOC delta vs `rc`, `16/16` self-tests) & verifier.
+- [REPORT.md](docs/REPORT.md), [TRUSTED_BASE.md](docs/TRUSTED_BASE.md), [formalization.yaml](formalization.yaml), [comparator.json](comparator.json).

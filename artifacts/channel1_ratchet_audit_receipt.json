@@ -1,0 +1,44 @@
+{
+  "schema_version": "ratchetcert.channel1_audit.v1",
+  "repo": "ratchetcert-frontier",
+  "passed": true,
+  "read_only": true,
+  "external_writes": 0,
+  "checks_passed": 8,
+  "checks_total": 8,
+  "rfc7748_low_order_points_rejected": 14,
+  "checks": {
+    "rc01_pqxdh_hybrid_and_downgrade_reject": true,
+    "rc02_monotonic_and_reuse_reject": true,
+    "rc03_skipped_keys_single_use_and_dos_cap": true,
+    "rc04_forward_secrecy_explicit_zeroize": true,
+    "rc05_pcs_epoch3_heal_and_unhealed_reject": true,
+    "rc06_ad_header_binding_and_tamper_reject": true,
+    "rc07_ct_and_rfc7748_low_order_reject": true,
+    "rc08_rollback_and_prev_chain_bound": true
+  },
+  "sqlite_ro_probe": {
+    "sqlite_uri_mode": "ro",
+    "ro_write_rejected": true,
+    "external_writes": 0,
+    "epochs_observed": [
+      {
+        "epoch": 0,
+        "healed": true
+      },
+      {
+        "epoch": 1,
+        "healed": true
+      },
+      {
+        "epoch": 2,
+        "healed": false
+      },
+      {
+        "epoch": 3,
+        "healed": true
+      }
+    ]
+  },
+  "transcript_digest_sha256": "0b1054de882cc567f1293285d3d087de42beb3da4bef388994b24418b5df7211"
+}

@@ -1,0 +1,45 @@
+{
+  "title": "RatchetCert-Frontier: Pure-Init Lean 4.37.0 Verification of Signal PQXDH, Double Ratchet & Machine-Code Key Erasure (arXiv:2612.26424)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) formal verification, stdlib-only Python reference engine, and zero-dependency C11 constant-time / volatile explicit-zeroize kernel for Signal PQXDH, Double Ratchet Forward/Post-Compromise Secrecy, and Machine-Code Key Erasure, grounded in Chaudhuri et al. (<code>arXiv:2612.26424</code>), RFC 7748, and RFC 5869. First Frontier flagship consuming verbatim vendored <code>ConstellationCore v1.8.0</code> (commit <code>c7649d4a</code>, Concept DOI <code>10.5281/zenodo.25448872</code>) across <strong>8/13</strong> shared pillars (<code>BugCert</code>, <code>ByteSec</code>, <code>CertComb</code>, <code>CryptoPrim</code>, <code>MemLayout</code>, <code>PairwiseWitness</code>, <code>Protocol</code>, <code>WireJson</code>; 24 canon refs, 0 duplicates, <code>PIN_VERIFIED</code>).</p><p>Across 17 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (16 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 51/51 Lake jobs), the campaign certifies Pillars <code>P1</code>–<code>P5</code> (<code>RC01</code>–<code>RC10</code>): <strong>66/66</strong> project-owned public theorems (<strong>34</strong> zero-axiom <code>[]</code>, <strong>32</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>), <strong>10/10</strong> guarded universal clean-safety proofs &amp; constructive <code>BugCert</code> mutant disproofs (<code>W1</code>–<code>W8</code>, <code>M1</code>–<code>M2</code>), <strong>11</strong> anonymous headline examples with <strong>42</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>), <strong>8/8</strong> lowercase failing negative controls under <code>lean/neg/</code>, <strong>160/160</strong> strictly unique Lean-emitted balanced golden vectors verified 3-way bit-for-bit across Lean 4.37.0, <code>python/ratchet_cert.py</code>, and <code>csrc/ratchet_ct_kernel.c</code> under <code>clang 18.1.3</code> ASan+UBSan (<code>pearson_r = 1.0</code>, <code>max_abs_drift = 0.0</code>), a strictly read-only Channel-1 audit (8/8 checks, 0 writes), 16/16 AST+C11+Lean Dual-TCB self-tests, and an Anti-Goodhart Dual-TCB Tier-1 boundary of <strong>0.6391%</strong> (23 / 3,599 project-owned LOC excluding 5,169 stripped LOC vendored canon; 8,768 full-repo LOC, full-repo ratio 0.2623%, 0-LOC delta vs. <code>rc trust-audit boundary</code>).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh); all Lean proofs, negative controls, 3-way parity checks, C11 sanitizer runs, and 5-kernel replays were independently machine-verified. Not affiliated with, endorsed by, or sponsored by Signal Messenger LLC, the authors of <code>arXiv:2612.26424</code>, Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, or Kaggle. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "Signal protocol",
+    "PQXDH",
+    "Double Ratchet",
+    "forward secrecy",
+    "post-compromise security",
+    "key erasure",
+    "constant-time cryptography",
+    "Lean 4",
+    "formal verification",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448872",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.26424",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "constellation-core-pin-v1",
+  "repo": "inSeas0n/constellation-core",
+  "version": "1.8.0",
+  "tag_commit": "c7649d4a74aa5957b36f86ef0da3687dc8571024",
+  "concept_doi": "10.5281/zenodo.25448872",
+  "vendored_path": "lean/Vendor/ConstellationCoreSingle.lean",
+  "bytes": 285720,
+  "raw_lines": 6392,
+  "stripped_code_loc": 5169,
+  "sha256": "6c03d106dc17f9a59e4173aea73acaeedc53fd0a3c4b6d0042de9156b7b7d0b9",
+  "anti_goodhart_vendor_excluded": true,
+  "pillars_consumed": [
+    "ConstellationCore.CryptoPrim",
+    "ConstellationCore.Protocol",
+    "ConstellationCore.ByteSec",
+    "ConstellationCore.MemLayout",
+    "ConstellationCore.BugCert",
+    "ConstellationCore.WireJson",
+    "ConstellationCore.CertComb",
+    "ConstellationCore.PairwiseWitness"
+  ]
+}

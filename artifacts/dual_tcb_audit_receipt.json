@@ -1,0 +1,175 @@
+{
+  "schema_version": "ratchetcert.dual_tcb.v1",
+  "ok": true,
+  "passed": true,
+  "anti_goodhart_vendor_excluded": true,
+  "max_tier1_ratio": 0.05,
+  "sorry_count": 0,
+  "critical_lean_hole_count": 0,
+  "boundary_loc": 0,
+  "tier1_owned_ratio": 0.006391,
+  "tier1_inclusive_ratio": 0.002623,
+  "files_scanned_project": 25,
+  "files_scanned_total": 26,
+  "rc_boundary_alignment": {
+    "total_loc": 8768,
+    "machine_verified_loc": 6645,
+    "safe_host_loc": 2123,
+    "boundary_loc": 0
+  },
+  "strata_4_project_owned": {
+    "tier1_spec_loc": 23,
+    "tier2_model_loc": 479,
+    "disjoint_proof_lean_loc": 974,
+    "safe_host_python_loc": 1847,
+    "safe_host_c11_loc": 276,
+    "safe_host_total_loc": 2123,
+    "total_project_owned_loc": 3599,
+    "tier1_ratio": 0.006391,
+    "tier1_percent": 0.6391
+  },
+  "stratum_5_vendored_canon": {
+    "vendored_canon_loc": 5169,
+    "full_repo_loc": 8768,
+    "full_repo_tier1_ratio": 0.002623,
+    "full_repo_tier1_percent": 0.2623
+  },
+  "lean_holes_count": 0,
+  "lean_holes": [],
+  "python_violations_count": 0,
+  "python_violations": [],
+  "c11_violations_count": 0,
+  "c11_violations": [],
+  "per_file": [
+    {
+      "file": "csrc/ratchet_ct_kernel.c",
+      "stratum": "stratum4_safe_host_c11",
+      "code_loc": 276
+    },
+    {
+      "file": "lean/Challenge.lean",
+      "stratum": "stratum3_disjoint_proofs",
+      "code_loc": 154
+    },
+    {
+      "file": "lean/EmitGoldenVectors.lean",
+      "stratum": "stratum3_disjoint_proofs",
+      "code_loc": 4
+    },
+    {
+      "file": "lean/RatchetCert/BugInjection/All.lean",
+      "stratum": "stratum3_disjoint_proofs",
+      "code_loc": 267
+    },
+    {
+      "file": "lean/RatchetCert/Proofs/Compositional.lean",
+      "stratum": "stratum3_disjoint_proofs",
+      "code_loc": 128
+    },
+    {
+      "file": "lean/RatchetCert/Proofs/ConstantTimeAndRollback.lean",
+      "stratum": "stratum3_disjoint_proofs",
+      "code_loc": 133
+    },
+    {
+      "file": "lean/RatchetCert/Proofs/PcsAndAdBinding.lean",
+      "stratum": "stratum3_disjoint_proofs",
+      "code_loc": 91
+    },
+    {
+      "file": "lean/RatchetCert/Proofs/PqxdhAndCounters.lean",
+      "stratum": "stratum3_disjoint_proofs",
+      "code_loc": 63
+    },
+    {
+      "file": "lean/RatchetCert/Proofs/SkippedKeysAndErasure.lean",
+      "stratum": "stratum3_disjoint_proofs",
+      "code_loc": 54
+    },
+    {
+      "file": "lean/RatchetCert/Spec/ConstantTimeAndRollback.lean",
+      "stratum": "stratum2_tier2_model",
+      "code_loc": 38
+    },
+    {
+      "file": "lean/RatchetCert/Spec/PcsAndAdBinding.lean",
+      "stratum": "stratum2_tier2_model",
+      "code_loc": 32
+    },
+    {
+      "file": "lean/RatchetCert/Spec/PqxdhAndCounters.lean",
+      "stratum": "stratum2_tier2_model",
+      "code_loc": 22
+    },
+    {
+      "file": "lean/RatchetCert/Spec/SecuritySpec.lean",
+      "stratum": "stratum1_tier1_spec",
+      "code_loc": 23
+    },
+    {
+      "file": "lean/RatchetCert/Spec/SkippedKeysAndErasure.lean",
+      "stratum": "stratum2_tier2_model",
+      "code_loc": 26
+    },
+    {
+      "file": "lean/RatchetCert/Spec/VectorSchema.lean",
+      "stratum": "stratum2_tier2_model",
+      "code_loc": 361
+    },
+    {
+      "file": "lean/RatchetCert.lean",
+      "stratum": "stratum3_disjoint_proofs",
+      "code_loc": 13
+    },
+    {
+      "file": "lean/Vendor/ConstellationCoreSingle.lean",
+      "stratum": "stratum5_vendored_canon",
+      "code_loc": 5169
+    },
+    {
+      "file": "lean/VerifyAxioms.lean",
+      "stratum": "stratum3_disjoint_proofs",
+      "code_loc": 67
+    },
+    {
+      "file": "python/__init__.py",
+      "stratum": "stratum4_safe_host_python",
+      "code_loc": 2
+    },
+    {
+      "file": "python/ratchet_cert.py",
+      "stratum": "stratum4_safe_host_python",
+      "code_loc": 323
+    },
+    {
+      "file": "python/verify_parity.py",
+      "stratum": "stratum4_safe_host_python",
+      "code_loc": 316
+    },
+    {
+      "file": "scripts/build_comparator.py",
+      "stratum": "stratum4_safe_host_python",
+      "code_loc": 113
+    },
+    {
+      "file": "scripts/channel1_ratchet_audit.py",
+      "stratum": "stratum4_safe_host_python",
+      "code_loc": 225
+    },
+    {
+      "file": "scripts/trust_audit.py",
+      "stratum": "stratum4_safe_host_python",
+      "code_loc": 596
+    },
+    {
+      "file": "scripts/verify_all.py",
+      "stratum": "stratum4_safe_host_python",
+      "code_loc": 167
+    },
+    {
+      "file": "tests/test_ratchet.py",
+      "stratum": "stratum4_safe_host_python",
+      "code_loc": 105
+    }
+  ]
+}
