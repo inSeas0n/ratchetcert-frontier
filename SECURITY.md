@@ -2,7 +2,7 @@
 
 ## Scope
 
-`RatchetCert-Frontier` (`#96`) is a defensive formal verification artifact and standalone reference verifier grounded in `arXiv:2612.26424` (*"Formally Verifying Signal's Security at the Machine-Code Level"*), Signal PQXDH, Signal Double Ratchet, RFC 7748, and RFC 5869. All counterexample witnesses (`W1`–`W8`, `M1`–`M2`) operate solely against synthetic weakened specification mutants inside this repository and target zero live external services.
+`RatchetCert-Frontier` (`#98`) is a defensive formal verification artifact and standalone reference verifier grounded in `arXiv:2612.26424` (*"Formally Verifying Signal's Security at the Machine-Code Level"*), Signal PQXDH, Signal Double Ratchet, RFC 7748, and RFC 5869. All counterexample witnesses (`W1`–`W8`, `M1`–`M2`) operate solely against synthetic weakened specification mutants inside this repository and target zero live external services.
 
 ## Reporting a Vulnerability
 

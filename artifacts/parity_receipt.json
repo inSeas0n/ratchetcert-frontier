@@ -6,7 +6,7 @@
   "vectors_path": "artifacts/golden_vectors.json",
   "vectors_sha256_lf": "b01ef8e45988fb266905d0ada5ffb7056d9622ceb9f176922a355df387aab48e",
   "c11_source_path": "csrc/ratchet_ct_kernel.c",
-  "c11_source_sha256_lf": "6af1db9c480f0562b48a9e701328dcc28bd652aaaaae406ce42595cfaf97772d",
+  "c11_source_sha256_lf": "235202ed615996b55795d0f44d4a2b675b40caccf3d850d8f22211f32f1be9d1",
   "total_vectors": 160,
   "unique_payload_count": 160,
   "accept_vectors": 80,

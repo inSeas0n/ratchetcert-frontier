@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Master single-command verification gate for #96 RatchetCert-Frontier (v1.0.0).
+"""Master single-command verification gate for #98 RatchetCert-Frontier (v1.0.0).
 
 Checks:
   1. Vendored `ConstellationCoreSingle.lean` v1.8.0 LF SHA-256 lock
@@ -143,7 +143,7 @@ def _run_lean_build_and_negs() -> dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify #96 RatchetCert-Frontier end-to-end.")
+    parser = argparse.ArgumentParser(description="Verify #98 RatchetCert-Frontier end-to-end.")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero if any gate fails.")
     parser.add_argument(
         "--skip-lean-build",

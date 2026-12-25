@@ -1,5 +1,5 @@
 /-
-  RatchetCert — Top-level umbrella module for #96 RatchetCert-Frontier (v1.0.0).
+  RatchetCert — Top-level umbrella module for #98 RatchetCert-Frontier (v1.0.0).
   Formally verified Signal PQXDH, Double Ratchet Forward/Post-Compromise Secrecy,
   and Machine-Code Key Erasure (arXiv:2612.26424) in Pure-Init Lean 4.37.0.
 -/

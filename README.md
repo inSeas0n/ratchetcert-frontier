@@ -19,7 +19,7 @@
 [![Dual-TCB 0.6391%](https://img.shields.io/badge/Tier--1%20TCB-0.6391%25%20ex--vendor-C5221F)](docs/TRUSTED_BASE.md)
 [![License: MIT / CC0 / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%7C%20CC0--1.0%20%7C%20CC--BY--4.0-465366)](LICENSE)
 
-`RatchetCert-Frontier` (`#96`) is a Pure-`Init` Lean `4.37.0` (`0` Mathlib, `0 sorry`, `0 Classical.choice`, `0 Quot.sound`) formal verification, stdlib-only Python reference engine, and zero-dependency C11 constant-time / volatile explicit-zeroize kernel for **Signal PQXDH, Double Ratchet Forward/Post-Compromise Secrecy, and Machine-Code Key Erasure**, grounded in Chaudhuri et al. ([`arXiv:2612.26424`](https://arxiv.org/abs/2612.26424), Dec 2026), RFC 7748, and RFC 5869.
+`RatchetCert-Frontier` (`#98`) is a Pure-`Init` Lean `4.37.0` (`0` Mathlib, `0 sorry`, `0 Classical.choice`, `0 Quot.sound`) formal verification, stdlib-only Python reference engine, and zero-dependency C11 constant-time / volatile explicit-zeroize kernel for **Signal PQXDH, Double Ratchet Forward/Post-Compromise Secrecy, and Machine-Code Key Erasure**, grounded in Chaudhuri et al. ([`arXiv:2612.26424`](https://arxiv.org/abs/2612.26424), Dec 2026), RFC 7748, and RFC 5869.
 
 It is the **first Constellation Frontier flagship** built on verbatim vendored [`ConstellationCore v1.8.0`](https://doi.org/10.5281/zenodo.25448872) (commit `c7649d4a`), consuming **8/13 shared canon pillars** (`BugCert`, `ByteSec`, `CertComb`, `CryptoPrim`, `MemLayout`, `PairwiseWitness`, `Protocol`, `WireJson`; `24` canon refs, `0` duplicate candidates, `PIN_VERIFIED`, `matches_latest_core: true` — see [`artifacts/rc_reuse_audit_receipt.json`](artifacts/rc_reuse_audit_receipt.json)).
 

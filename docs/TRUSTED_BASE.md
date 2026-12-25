@@ -1,6 +1,6 @@
 # Trusted Computing Base & Functional-Abstraction Boundary (`RatchetCert-Frontier v1.0.0`)
 
-This document freezes the exact **Anti-Goodhart Dual-TCB** accounting (`0`-LOC delta vs. `rc trust-audit boundary . --exclude-dir neg`), AST+C11+Lean security scanner guarantees, and the explicit **Lean Functional-Abstraction Boundary** for `#96 RatchetCert-Frontier`.
+This document freezes the exact **Anti-Goodhart Dual-TCB** accounting (`0`-LOC delta vs. `rc trust-audit boundary . --exclude-dir neg`), AST+C11+Lean security scanner guarantees, and the explicit **Lean Functional-Abstraction Boundary** for `#98 RatchetCert-Frontier`.
 
 ## 1. Anti-Goodhart Dual-TCB Partition (`0`-LOC Delta vs. `rc`)
 

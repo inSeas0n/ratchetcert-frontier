@@ -1,6 +1,6 @@
 /*
  * ratchet_ct_kernel.c — Zero-dependency C11 constant-time & explicit-zeroize
- * verification kernel for #96 RatchetCert-Frontier (v1.0.0).
+ * verification kernel for #98 RatchetCert-Frontier (v1.0.0).
  *
  * Properties:
  *   - Pure C11 (-std=c11 -O2 -Wall -Wextra -Werror -fsanitize=address,undefined)

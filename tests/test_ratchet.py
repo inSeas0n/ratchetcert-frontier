@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stdlib-only test suite for #96 RatchetCert-Frontier (runs cleanly under pytest & ty)."""
+"""Stdlib-only test suite for #98 RatchetCert-Frontier (runs cleanly under pytest & ty)."""
 
 from __future__ import annotations
 

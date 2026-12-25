@@ -1,5 +1,5 @@
 /-
-  Challenge — Palomar Minimal-Import Headline Challenge Contract for `#96 RatchetCert-Frontier`.
+  Challenge — Palomar Minimal-Import Headline Challenge Contract for `#98 RatchetCert-Frontier`.
   Every anonymous `example` mirrors a headline theorem from `RatchetCert.Proofs.*`,
   `RatchetCert.Spec.VectorSchema`, and `RatchetCert.BugInjection.All`, pinned 1:1 to
   `comparator.json` and `comparator/ratchet.json` (42 headline theorems across P1-P5, W1-W8, M1-M2).

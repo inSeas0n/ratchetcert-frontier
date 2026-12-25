@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stdlib-only exact reference engine for #96 RatchetCert-Frontier (RC01-RC08).
+"""Stdlib-only exact reference engine for #98 RatchetCert-Frontier (RC01-RC08).
 
 Mirrors `lean/RatchetCert/Spec/*.lean` and `csrc/ratchet_ct_kernel.c` bit-for-bit
 using Python standard library primitives only (zero third-party dependencies).

@@ -55,9 +55,9 @@
   "challenge_file": "lean/Challenge.lean",
   "comparator_hash": "3cf40139d7a8b8e85b2e509c2770139803885a5c433727cb7e227f8b414d0ce5",
   "file_sha256": {
-    "lean/Challenge.lean": "cf2f22c044dcdbe74a30292b7445102fdfedc852e7470cf0f1593d8287a9779f",
+    "lean/Challenge.lean": "3d92d68a9c33650ac375d168b7def23500abc277d00b9a9a4b713bc8502ef896",
     "lean/EmitGoldenVectors.lean": "02021820b89c36fc700f8895870f002fb5530d49d9af683afc1dd1e00d2f02b9",
-    "lean/RatchetCert.lean": "6eb5c4bddef7547d2b6790e7bed72867600cdb29f218fbf746294934603bb5cd",
+    "lean/RatchetCert.lean": "3f327479f4dc8cabe51233b28f024e05eaa2d419d3600a18e7d711a3769d7a77",
     "lean/RatchetCert/BugInjection/All.lean": "d0eaebaef44a767dd09ee678ffac5d9814fcb2358bfe0f2b56d5b9e075152c80",
     "lean/RatchetCert/Proofs/Compositional.lean": "819668ada098e561916d75ff66c761d6c101d227806a655241ce4f3b1358dd6f",
     "lean/RatchetCert/Proofs/ConstantTimeAndRollback.lean": "f35bd47dc31618aa2605cd5b7341c9ae55dfd56832a4f51798de6cb565f95363",
