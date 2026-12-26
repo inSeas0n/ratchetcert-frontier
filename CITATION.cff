@@ -4,6 +4,14 @@ type: software
 title: "RatchetCert-Frontier: Pure-Init Lean 4.37.0 Verification of Signal PQXDH, Double Ratchet & Machine-Code Key Erasure (arXiv:2612.26424)"
 version: "1.0.0"
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25647603"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25647603"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25647602"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - "MIT"
   - "CC0-1.0"

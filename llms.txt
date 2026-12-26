@@ -1,4 +1,5 @@
 # RatchetCert-Frontier (`v1.0.0`)
+> DOI (`v1.0.0`): https://doi.org/10.5281/zenodo.25647603 | Concept: https://doi.org/10.5281/zenodo.25647602
 
 > Pure-Init Lean 4.37.0 formal verification, stdlib-only Python engine, and C11 ASan/UBSan constant-time/zeroize kernel for Signal PQXDH, Double Ratchet & Key Erasure (`arXiv:2612.26424`); first flagship on `ConstellationCore v1.8.0` (`8/13` pillars).
 
